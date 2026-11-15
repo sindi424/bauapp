@@ -1,8 +1,8 @@
 package at.bauapp.bauapp.project;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -19,5 +19,14 @@ public class ProjectController {
     public List<Project> getAll() {
         return projectService.findAll();
     }
+
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Project create(@RequestBody CreateProjectRequest request) {
+        return projectService.create(request);
+    }
 }
+
+
 
