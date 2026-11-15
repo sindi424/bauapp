@@ -28,6 +28,12 @@ public class ProjectController {
     public Project create(@Valid @RequestBody CreateProjectDto request) {
         return projectService.create(request);
     }
+
+
+    @GetMapping("/{id}")
+    public Project getById(@PathVariable Long id) {
+        return projectService.findById(id);
+    }
 }
 
 
