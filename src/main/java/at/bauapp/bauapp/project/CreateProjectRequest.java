@@ -1,15 +1,18 @@
 package at.bauapp.bauapp.project;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public record CreateProjectRequest(
-        String name,
-        String client,
-        String address,
-        ProjectStatus status,
+        @NotBlank @Size(max = 200) String name,
+        @Size(max = 200) String client,
+        @Size(max = 300) String address,
+        @NotNull ProjectStatus status,
         LocalDate startDate,
-        BigDecimal budget
+        @PositiveOrZero BigDecimal budget
 ) {
 }
-
