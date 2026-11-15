@@ -1,4 +1,5 @@
 package at.bauapp.bauapp.project;
+import at.bauapp.bauapp.project.dto.CreateProjectDto;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -16,7 +17,7 @@ public class ProjectService {
         return projectRepository.findAll();
     }
 
-    public Project create(CreateProjectRequest request) {
+    public Project create(CreateProjectDto request) {
         Project project = new Project(
                 request.name(),
                 request.client(),

@@ -1,5 +1,6 @@
 package at.bauapp.bauapp.project;
 
+import at.bauapp.bauapp.project.dto.CreateProjectDto;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -24,7 +25,7 @@ public class ProjectController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Project create(@Valid @RequestBody CreateProjectRequest request) {
+    public Project create(@Valid @RequestBody CreateProjectDto request) {
         return projectService.create(request);
     }
 }
