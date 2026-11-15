@@ -1,6 +1,7 @@
 package at.bauapp.bauapp.project;
 
 import at.bauapp.bauapp.project.dto.CreateProjectDto;
+import at.bauapp.bauapp.project.dto.UpdateProjectDto;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -33,6 +34,11 @@ public class ProjectController {
     @GetMapping("/{id}")
     public Project getById(@PathVariable Long id) {
         return projectService.findById(id);
+    }
+
+    @PutMapping("/{id}")
+    public Project update(@PathVariable Long id, @Valid @RequestBody UpdateProjectDto dto) {
+        return projectService.update(id, dto);
     }
 }
 

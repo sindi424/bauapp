@@ -72,4 +72,15 @@ public class Project {
     public BigDecimal getBudget() {
         return budget;
     }
+
+
+    public void update(String name, String client, String address,
+                       ProjectStatus status, LocalDate startDate, BigDecimal budget) {
+        this.name = name;
+        this.client = client;
+        this.address = address;
+        this.status = status;
+        this.startDate = startDate;
+        this.budget = budget;
+    }
 }

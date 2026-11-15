@@ -1,5 +1,6 @@
 package at.bauapp.bauapp.project;
 import at.bauapp.bauapp.project.dto.CreateProjectDto;
+import at.bauapp.bauapp.project.dto.UpdateProjectDto;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -32,6 +33,19 @@ public class ProjectService {
     public Project findById(Long id) {
         return projectRepository.findById(id)
                 .orElseThrow(() -> new ProjectNotFoundException(id));
+    }
+
+    public Project update(Long id, UpdateProjectDto dto) {
+        Project project = findById(id);
+        project.update(
+                dto.name(),
+                dto.client(),
+                dto.address(),
+                dto.status(),
+                dto.startDate(),
+                dto.budget()
+        );
+        return projectRepository.save(project);
     }
 
 
