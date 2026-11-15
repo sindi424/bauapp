@@ -40,6 +40,12 @@ public class ProjectController {
     public Project update(@PathVariable Long id, @Valid @RequestBody UpdateProjectDto dto) {
         return projectService.update(id, dto);
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        projectService.delete(id);
+    }
 }
 
 

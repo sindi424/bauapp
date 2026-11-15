@@ -48,6 +48,11 @@ public class ProjectService {
         return projectRepository.save(project);
     }
 
+    public void delete(Long id) {
+        Project project = findById(id);
+        projectRepository.delete(project);
+    }
+
 
 }
 
