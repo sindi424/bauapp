@@ -2,6 +2,11 @@ package at.bauapp.bauapp.project;
 
 import at.bauapp.bauapp.project.dto.CreateProjectDto;
 import at.bauapp.bauapp.project.dto.UpdateProjectDto;
+import at.bauapp.bauapp.project.exception.ProjectNotFoundException;
+import at.bauapp.bauapp.project.model.Project;
+import at.bauapp.bauapp.project.model.ProjectStatus;
+import at.bauapp.bauapp.project.repo.ProjectRepository;
+import at.bauapp.bauapp.project.service.ProjectService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -18,7 +23,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class ProjectServiceTest {
+class ProjectServiceTest {
 
     @Mock
     private ProjectRepository projectRepository;

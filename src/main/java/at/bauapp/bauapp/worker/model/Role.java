@@ -1,4 +1,4 @@
-package at.bauapp.bauapp.worker;
+package at.bauapp.bauapp.worker.model;
 
 public enum Role {
     OWNER,

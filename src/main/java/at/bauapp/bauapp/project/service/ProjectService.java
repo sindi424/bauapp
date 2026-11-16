@@ -1,4 +1,7 @@
-package at.bauapp.bauapp.project;
+package at.bauapp.bauapp.project.service;
+import at.bauapp.bauapp.project.model.Project;
+import at.bauapp.bauapp.project.exception.ProjectNotFoundException;
+import at.bauapp.bauapp.project.repo.ProjectRepository;
 import at.bauapp.bauapp.project.dto.CreateProjectDto;
 import at.bauapp.bauapp.project.dto.UpdateProjectDto;
 import org.springframework.stereotype.Service;

@@ -1,7 +1,9 @@
-package at.bauapp.bauapp.worker;
+package at.bauapp.bauapp.worker.model;
 
+import at.bauapp.bauapp.project.model.ProjectStatus;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 @Entity
 public class Worker {
@@ -37,4 +39,11 @@ public class Worker {
     public String getLastName() { return lastName; }
     public Role getRole() { return role; }
     public BigDecimal getHourlyRate() { return hourlyRate; }
+
+    public void update(String firstName, String lastName, Role role, BigDecimal hourlyRate ) {
+       this.firstName=firstName;
+       this.lastName=lastName;
+       this.role=role;
+       this.hourlyRate=hourlyRate;
+    }
 }

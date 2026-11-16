@@ -1,5 +1,7 @@
-package at.bauapp.bauapp.project;
+package at.bauapp.bauapp.project.controller;
 
+import at.bauapp.bauapp.project.model.Project;
+import at.bauapp.bauapp.project.service.ProjectService;
 import at.bauapp.bauapp.project.dto.CreateProjectDto;
 import at.bauapp.bauapp.project.dto.UpdateProjectDto;
 import jakarta.validation.Valid;

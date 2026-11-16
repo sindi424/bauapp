@@ -1,4 +1,4 @@
-package at.bauapp.bauapp.project;
+package at.bauapp.bauapp.project.model;
 
 
 import jakarta.persistence.*;
