@@ -22,14 +22,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(MockitoExtension.class)
+@ExtendWith(MockitoExtension.class) // Mockito einschalten: baut @Mock-Fakes und gibt sie in @InjectMocks//baut fake objects/repo
 class ProjectServiceTest {
 
     @Mock
     private ProjectRepository projectRepository;
 
     @InjectMocks
-    private ProjectService projectService;
+    private ProjectService projectService; //real service with fake repo
 
     @Test
     void findById_throwsException_whenProjectDoesNotExist() {
@@ -39,7 +39,6 @@ class ProjectServiceTest {
 
         // Act + Assert: the service must throw ProjectNotFoundException
         assertThrows(ProjectNotFoundException.class, () -> projectService.findById(999L));
-
 
     }
 
