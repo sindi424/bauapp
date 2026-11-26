@@ -1,6 +1,5 @@
 package at.bauapp.bauapp.worker.service;
 
-import at.bauapp.bauapp.project.exception.ProjectNotFoundException;
 import at.bauapp.bauapp.worker.dto.CreateWorkerDto;
 import at.bauapp.bauapp.worker.dto.UpdateWorkerDto;
 import at.bauapp.bauapp.worker.exception.WorkerNotFoundException;
