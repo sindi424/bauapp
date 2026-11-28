@@ -41,7 +41,7 @@ public class WorkerController {
     { return workerService.findById(id); }
 
     @PutMapping("/{id}")
-    public Worker update(@PathVariable Long id , @Valid @RequestBody UpdateWorkerDto dto)
+    public Worker update(@PathVariable Long id , @Valid @RequestBody UpdateWorkerDto dto) // Pathvariable asht per path variable
     {
         return workerService.update(id,dto);
 
