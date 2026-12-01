@@ -1,5 +1,8 @@
-package at.bauapp.bauapp.invoice.calculation;
+package at.bauapp.bauapp.invoice;
 
+import at.bauapp.bauapp.invoice.calculation.InvoiceCalculator;
+import at.bauapp.bauapp.invoice.calculation.InvoiceLineItem;
+import at.bauapp.bauapp.invoice.calculation.InvoiceTotals;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
