@@ -71,6 +71,7 @@ public class TimeEntryService {
 
 
     @Transactional
+
     public List<TimeEntryResponseDto> findByProject(Long projectId) {
         projectService.findById(projectId);
         List<TimeEntry> entries = timeEntryRepository.findByProjectId(projectId);
