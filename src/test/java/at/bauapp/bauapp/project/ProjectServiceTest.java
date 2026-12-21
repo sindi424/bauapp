@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(MockitoExtension.class) // Mockito einschalten: baut @Mock-Fakes und gibt sie in @InjectMocks//baut fake objects/repo
+@ExtendWith(MockitoExtension.class) //baut fake objects/repo
 class ProjectServiceTest {
 
     @Mock
@@ -33,18 +33,15 @@ class ProjectServiceTest {
 
     @Test
     void findById_throwsException_whenProjectDoesNotExist() {
-        // Arrange: the fake repository finds nothing
         when(projectRepository.findById(999L)).thenReturn(Optional.empty());
 
 
-        // Act + Assert: the service must throw ProjectNotFoundException
         assertThrows(ProjectNotFoundException.class, () -> projectService.findById(999L));
 
     }
 
     @Test
     void create_savesProjectWithDataFromDto() {
-        // Arrange: a DTO like the client would send
         CreateProjectDto dto = new CreateProjectDto(
                 "Schule Renovierung",
                 "Stadt Wien",
@@ -56,10 +53,8 @@ class ProjectServiceTest {
         when(projectRepository.save(any(Project.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        // Act
         Project result = projectService.create(dto);
 
-        // Assert
         assertEquals("Schule Renovierung", result.getName());
         assertEquals(ProjectStatus.PLANNED, result.getStatus());
         verify(projectRepository).save(any(Project.class));
@@ -67,7 +62,6 @@ class ProjectServiceTest {
 
     @Test
     void update_throwsException_whenProjectDoesNotExist() {
-        // Arrange: prepare the situation
         when(projectRepository.findById(999L)).thenReturn(Optional.empty());
 
         UpdateProjectDto dto = new UpdateProjectDto(
@@ -75,7 +69,6 @@ class ProjectServiceTest {
                 ProjectStatus.ACTIVE, LocalDate.of(2027, 3, 1), new BigDecimal("480000")
         );
 
-        // Act + Assert: run it and check the result
         assertThrows(ProjectNotFoundException.class, () -> projectService.update(999L, dto));
         verify(projectRepository, never()).save(any(Project.class));
     }

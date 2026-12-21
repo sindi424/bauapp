@@ -48,12 +48,12 @@ public class Invoice {
         this.invoiceNumber = invoiceNumber;
         this.invoiceDate = invoiceDate;
         this.paymentTermDays = paymentTermDays;
-        this.dueDate = invoiceDate.plusDays(paymentTermDays);  // e.g. 01.11. + 10 days = 11.11.
+        this.dueDate = invoiceDate.plusDays(paymentTermDays);
         this.clientName = clientName;
         this.clientAddress = clientAddress;
         this.serviceLocation = serviceLocation;
         this.project = project;
-        this.status = InvoiceStatus.ISSUED;                     // final right away (simple version)
+        this.status = InvoiceStatus.ISSUED;
     }
 
 

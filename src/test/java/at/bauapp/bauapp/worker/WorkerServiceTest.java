@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(MockitoExtension.class) // Mockito einschalten: baut @Mock-Fakes und gibt sie in @InjectMocks//baut fake objects/repo
+@ExtendWith(MockitoExtension.class) //baut fake objects/repo
 public class WorkerServiceTest {
 
     @Mock
@@ -32,17 +32,14 @@ public class WorkerServiceTest {
 
     @Test //This is a test method
     void findById_throwsException_whenWorkerDoesNotExist() {
-        // Arrange: the fake repository finds nothing
         when(workerRepository.findById(999L)).thenReturn(Optional.empty());
 
-        // Act + Assert: the service must throw ProjectNotFoundException
         assertThrows(WorkerNotFoundException.class, () ->workerService.findById(999L));
 
     }
 
     @Test
     void create_savesWorkerWithDataFromDto() {
-        // Arrange: a DTO like the client would send
         CreateWorkerDto dto = new CreateWorkerDto(
                 "Thomi",
                 "Bauer",
@@ -51,13 +48,11 @@ public class WorkerServiceTest {
 
         );
 
-        when(workerRepository.save(any(Worker.class))) // when save() is called with any Worker...
-                .thenAnswer(invocation -> invocation.getArgument(0));  //Mockito catches that call and packs everything about it into one object, the invocation:
+        when(workerRepository.save(any(Worker.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
 
-        // Act
         Worker result = workerService.create(dto);
 
-        // Assert
         assertEquals("Thomi", result.getFirstName());
         assertEquals(Role.WORKER, result.getRole());
         verify(workerRepository).save(any(Worker.class));
@@ -65,7 +60,6 @@ public class WorkerServiceTest {
 
     @Test
     void update_throwsException_whenWorkerDoesNotExist() {
-        // Arrange: prepare the situation
         when(workerRepository.findById(999L)).thenReturn(Optional.empty());
 
         UpdateWorkerDto dto = new UpdateWorkerDto(
@@ -73,9 +67,8 @@ public class WorkerServiceTest {
                 Role.WORKER, new BigDecimal(89)
         );
 
-        // Act + Assert: run it and check the result
-        assertThrows(WorkerNotFoundException.class,  // which error you expect//
-                () -> workerService.update(999L, dto));  // the code that should cause it
+        assertThrows(WorkerNotFoundException.class,
+                () -> workerService.update(999L, dto));
         verify(workerRepository, never()).save(any(Worker.class));
     }
 

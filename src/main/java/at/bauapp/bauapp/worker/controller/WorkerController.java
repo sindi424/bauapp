@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController // This class answers web requests. Return values are sent back as JSON.
-@RequestMapping("/worker")  // Every address in this controller starts with /workers.
+@RequestMapping("/worker")
 public class WorkerController {
 
     private final WorkerService workerService; //final- once when Spring creates the controller, then it can never be swapped or set to null by accident
@@ -26,12 +26,10 @@ public class WorkerController {
     public List<Worker> getAll(){return workerService.findAll();}
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED) // Answer 201 Created instead of the default 200
+    @ResponseStatus(HttpStatus.CREATED)
     public Worker create(@Valid@RequestBody CreateWorkerDto dto)
     {
-        // @RequestBody: turn the JSON from the request into a CreateWorkerDto
-        // @Valid: check the DTO's rules (@NotBlank etc.) first. If one fails → 400
-        return workerService.create(dto); // Pass it to the service, send the saved worker back
+        return workerService.create(dto);
 
     }
 

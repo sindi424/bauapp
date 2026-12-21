@@ -23,12 +23,12 @@ public class TimeEntry {
     private Project project;
 
     @Column(nullable = false)
-    private LocalDate workDate;    // which day was worked, e.g. 2026-11-19
+    private LocalDate workDate;
 
     @Column(nullable = false)
-    private BigDecimal hours;      // how many hours, e.g. 8 or 7.5
+    private BigDecimal hours;
 
-    private String note;           // optional comment, e.g. "Fundament betoniert"
+    private String note;
 
 
     protected TimeEntry() {

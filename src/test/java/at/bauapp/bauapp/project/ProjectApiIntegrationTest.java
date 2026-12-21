@@ -27,7 +27,7 @@ class ProjectApiIntegrationTest {
     private MockMvc mockMvc; //fake client
 
     @BeforeEach
-        // Runs before every test/Here it builds the fake browser
+        //Here it builds the fake browser
     void setUp() {
         mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
     }
@@ -63,7 +63,7 @@ class ProjectApiIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors.name").exists()); //in the answer ($), go into errors, and check that there’s an entry for name//connected to global exeption handler
+                .andExpect(jsonPath("$.errors.name").exists()); //connected to global exeption handler
     }
 
 

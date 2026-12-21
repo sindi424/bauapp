@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController // This class answers web requests. Return values are sent back as JSON.
-@RequestMapping("/time-entries")  // Every address in this controller starts with /workers.
+@RequestMapping("/time-entries")
 public class TimeEntryController {
 
 
@@ -23,17 +23,15 @@ public class TimeEntryController {
     }
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED) // Answer 201 Created instead of the default 200
+    @ResponseStatus(HttpStatus.CREATED)
     public TimeEntryResponseDto create(@Valid @RequestBody CreateTimeEntryDto dto)
     {
-        // @RequestBody: turn the JSON from the request into a CreateTimeEntryDto
-// @Valid: check the DTO's rules (@NotNull, max 24 hours etc.) first. If one fails → 400
-        return timeEntryService.create(dto); // Pass it to the service, send the saved time entry back as a response DTO
+        return timeEntryService.create(dto);
 
     }
 
     @GetMapping
-    public List<TimeEntryResponseDto> entriesByProjectId (@RequestParam Long projectId) //reads the value from the part after the ? in the address: /time-entries?projectId=2 → projectId = 2
+    public List<TimeEntryResponseDto> entriesByProjectId (@RequestParam Long projectId)
     {
         return timeEntryService.findByProject(projectId);
 

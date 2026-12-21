@@ -17,7 +17,6 @@ class InvoiceCalculatorTest {
 
     @Test
     void singleLine_matchesRealInvoice() {
-        // Like the real invoice: 1 × Pauschal × €800
         List<InvoiceLineItem> lines = List.of(
                 new InvoiceLineItem(new BigDecimal("1"), new BigDecimal("800.00")));
 
@@ -30,7 +29,6 @@ class InvoiceCalculatorTest {
 
     @Test
     void severalLines_areAddedUp() {
-        // 2 × €100 (material) + 8 hours × €55 (work) = 640 net
         List<InvoiceLineItem> lines = List.of(
                 new InvoiceLineItem(new BigDecimal("2"), new BigDecimal("100.00")),
                 new InvoiceLineItem(new BigDecimal("8"), new BigDecimal("55.00")));
@@ -45,7 +43,6 @@ class InvoiceCalculatorTest {
 
     @Test
     void vat_isRoundedToCents() {
-        // 3 × €33.33 = 99.99 net. 20 % of that = 19.998 → must become 20.00
         List<InvoiceLineItem> lines = List.of(
                 new InvoiceLineItem(new BigDecimal("3"), new BigDecimal("33.33")));
 
